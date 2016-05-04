@@ -2,7 +2,7 @@
 
 ## Experimental OS X Support
 
-As of [this 2016-05-03 commit](https://github.com/gvansickle/ucg/commit/b9fc8dc569ccf1089dbb83fadfb04d0b69e06e82), `ucg` builds under Apple's OS X Mavericks (version 10.9).  Currently, no binaries or tarballs are available, but building from a git clone is easy.  From the root of your git clone:
+As of [this 2016-05-03 commit](https://github.com/gvansickle/ucg/commit/b9fc8dc569ccf1089dbb83fadfb04d0b69e06e82), `ucg` builds under Apple's OS X Mavericks (version 10.9).  It depends only on the `argp-standalone` and `pcre` packages from Homebrew.  Currently, no OS X `ucg` binaries or tarballs are available, but building from a git clone is easy.  From the root of your git clone:
 
 ``````````````sh
 $ brew update
