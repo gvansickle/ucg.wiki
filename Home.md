@@ -17,6 +17,6 @@ $ make check
 $ make install
 ``````````````
 
-No tests in the test suite should unexpectedly fail, though the performance tests will be skipped and there is one expected failure.
+No tests in the test suite should unexpectedly fail, though the performance tests will be skipped and there is one expected failure.  While there are no known OS X-specific issues, please note that none of the core developers (well, me) has direct access to an OS X machine; if you find any issues, please file as detailed an issue report as you can.
 
 ## Experimental PC-BSD Support
