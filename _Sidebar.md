@@ -1,2 +1,2 @@
-* [[Experimental OS X Support|https://github.com/gvansickle/ucg/wiki#experimental-os-x-support]]
+* [[Experimental OS X Support|#experimental-os-x-support]]
 * [[Experimental PC-BSD Support|]]
