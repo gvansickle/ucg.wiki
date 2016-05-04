@@ -13,6 +13,8 @@ $ cd build
 $ ../configure
 $ make
 $ make check
+(and if all the tests pass...)
+$ make install
 ``````````````
 
 No tests in the test suite should unexpectedly fail, though the performance tests will be skipped and there is one expected failure.
