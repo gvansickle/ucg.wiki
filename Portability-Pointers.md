@@ -26,9 +26,9 @@ Well, at least not in `sed` anyway.  Thanks [Open Group Base Specifications Issu
 
 1. Learn to read and write Basic Regular Expressions
 
-This is what Open Group would have you do.  Yep, me neither, I only list it for completeness.
+    This is what Open Group would have you do.  Yep, me neither, I only list it for completeness.
 
-2. Do autoconf's job for it, and write an `M4` macro to find an installed `sed`, then determine the correct command-line param... and I lost you at `M4`.  No prob, this next one is what I do currently:
+2. Do `autoconf`'s job for it, and write an `M4` macro to find an installed `sed`, then determine the correct command-line param... and I lost you at `M4`.  No prob, this next one is what I do currently:
 
 3. Cheat: Use `sed -E`
 
