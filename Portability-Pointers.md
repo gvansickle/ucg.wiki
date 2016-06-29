@@ -34,3 +34,4 @@ Well, at least not in `sed` anyway.  Thanks [Open Group Base Specifications Issu
 
 Fun fact: GNU `sed` accepts `-E` as a synonym for `-r`.  It's not in the `--help`, nor `man` page, but it's there and it works - on at least the Linuxes, Cygwins, PC-BSDs (FreeBSDs), and even OSXs I've tried.  Number 3 for the win!  You.  Are.  Welcome!
 
+... most definitely more to come ...
