@@ -86,4 +86,10 @@ CPU 0:
       POPCNT instruction                      = false
 ```
 
-Is your mind blown yet?  My guess is no: [...to be continued...]
+Is your mind blown yet?  My guess is no.  Well hold on to your hat my friend:
+
+**POPCNT actually works fine in the VM, even though it's advertised as not supported.**
+
+And I just blew your mind.
+
+> Editor's Note: Similar but even worse things happen to these bits under Valgrind, but that's an article for a different day.
