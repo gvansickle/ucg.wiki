@@ -111,7 +111,11 @@ Like I said at the top, I don't have all this worked out yet, because like you, 
 
 **Take the conservative route: Don't use POPCNT if CPUID claims that it doesn't exist, even if it very likely does exist and works correctly.**
 
+To do that, if you otherwise want to use SSE4.2 instructions, you'll need to do the following:
+
 1. If you're compiling a separate module with `-msse4.2`, split it into two: One compiled with `-msse4.2 -mno-popcnt`, one compiled with `-msse4.2 -mpopcnt`.
 2. Using your favorite flavor of CPU Dispatching/[Function Multiversioning](https://gcc.gnu.org/onlinedocs/gcc-6.1.0/gcc/Function-Multiversioning.html#Function-Multiversioning) (oh man, yet another future artice), choose between the two implementations at load- or run-time based on what CPUID says about POPCNT support.
 
-Complete and should-be-unnecessary hassle, but that's what my research to date indicates should keep you portable.  One last time: I don't have a complete understanding of this issue at this time.  
+Complete and should-be-unnecessary hassle, but that's what my research to date indicates should keep you portable.  One last time: **I don't have a complete understanding of this issue at this time.**  I've verified that `gcc` 6.1.1 with `-msse4.2 -mno-popcnt` does in fact not generate POPCNTs, even when provoked by using `__builtin_popcountll()`.  The advice above matches what both Intel's and AMD's manuals say you should do, as quoted in [the StackOverflow post noted above](http://stackoverflow.com/a/11130642).  But no guarantees on this one.  And I have no idea what happens when we get into AVX territory.
+
+Word to the wise.  QED.
