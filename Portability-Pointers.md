@@ -100,10 +100,12 @@ Ok, so we have:
 
 1. `gcc` will generate POPCNTs when given `-msse4.2`
 2. There is at least one platform in the wild which indicates it supports SSE4.2, but not POPCNT
-2a. That platform actually does support the POPCNT instruction, meaning that its claim of non-support is erroneous.
+
+    2a. That platform actually does support the POPCNT instruction, meaning that its claim of non-support is erroneous.
+
 3. Ergo, we can't trust a CPUID indication of POPCNT non-support.
 4. Except if we want to write portable code, we have no other choice but to trust it, and not use POPCNT if CPUID says it doesn't exist.
-5. But see #1.  You'll get them even if you don't ask for them.
+5. **But see #1.  You'll get them even if you don't ask for them.**
 
 ### POPCNT Portability Solutions
 
