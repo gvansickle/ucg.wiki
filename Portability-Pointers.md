@@ -57,5 +57,36 @@ Ok, I can see I'm losing you (believe me, you'll thank me later for all the time
 So portability: Imagine you're like me, toiling away trying to deliver a portable program where performance is important.  That means SSE2 is your baseline, and _if available at runtime_, you call certain critical functions which have been separately-compiled to use SSE4.2 and POPCNT.
 
 Further, assume you're rockin' an Intel Core i7-960 monster as your dev machine (don't laugh), running Windows 7 (don't laugh), running Fedora 24 in a VirtualBox VM to do your Linux development (ok you can laugh now).  Two things:
-1. The Intel Core i7-960 supports SSE4.2 and POPCNT
+
+1. The Intel Core i7-960 supports SSE4.2 and POPCNT.
 2. The self-same Intel Core i7-960 as presented to Linux by VirtualBox supports SSE4.2.  But not POPCNT.
+
+Don't believe me?  Here's what the CPUID instruction has to say from inside the VM (via `cpuid`):
+
+```
+$ cpuid
+CPU 0:
+   vendor_id = "GenuineIntel"
+   version information (1/eax):
+      processor type  = primary processor (0)
+      family          = Intel Pentium Pro/II/III/Celeron/Core/Core 2/Atom, AMD Athlon/Duron, Cyrix M2, VIA C3 (6)
+      model           = 0xa (10)
+      stepping id     = 0x5 (5)
+      extended family = 0x0 (0)
+      extended model  = 0x1 (1)
+      (simple synth)  = Intel Core i7-900 (Bloomfield D0) / Xeon Processor 3500 (Bloomfield D0) / Xeon Processor 5500 (Gainestown D0), 45nm
+   miscellaneous (1/ebx):
+      [...]
+   brand id = 0x00 (0): unknown
+   feature information (1/edx):
+      [...]
+   feature information (1/ecx):
+      PNI/SSE3: Prescott New Instructions     = true
+      [...]
+      SSSE3 extensions                        = true
+      [...]
+      SSE4.1 extensions                       = true
+      SSE4.2 extensions                       = true
+      [...]
+      POPCNT instruction                      = false
+```
