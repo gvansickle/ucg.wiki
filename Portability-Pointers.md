@@ -32,7 +32,7 @@ Well, at least not in `sed` anyway.  Thanks [Open Group Base Specifications Issu
 
 3. Cheat: Use `sed -E`
 
-Fun fact: GNU `sed` accepts `-E` as a synonym for `-r`.  It's not in the `--help`, nor `man` page, but it's there and it works - on at least the Linuxes, Cygwins, PC-BSDs (FreeBSDs), and even OSXs I've tried.  Number 3 for the win!  You.  Are.  Welcome!
+Fun fact: GNU `sed` accepts `-E` as a synonym for `-r`.  It's not in the `--help`, nor the `man` page, but it's there and it works - on at least the Linuxes, Cygwins, PC-BSDs (FreeBSDs), and even OSXs I've tried.  Number 3 for the win!  You.  Are.  Welcome!
 
 > Editor's Note: Of course, #2 is what you should do in a production context, but that doesn't read as well.
 
@@ -40,7 +40,7 @@ Fun fact: GNU `sed` accepts `-E` as a synonym for `-r`.  It's not in the `--help
 
 Oh boy, Gentle Reader, fair warning: this is going to be a long one, and I don't even have all the details worked out yet.  Such a mess for such a simple instruction....
 
-Ok, so around the time SSE4.2 was introduced, the x86-64 ISA finally got the simple, very useful instruction we all had been clamoring for for years: [POPCNT](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#expand=1786,1785,5432,5437,5473,4048,1152,2010,3835,4512,4515,4048,4047&othertechs=POPCNT).  _Finally_, we were able to count the number of bits set in a 32- or 64-bit word without all the bit-twiddling and/or loops and/or general complete nightmare that it is without the dozen-or-so gates it takes to implement this operation in hardware.  Need the number of set bits in that word?  POPCNT, BAM!, done!  21st century for the win!
+Ok, so around the time SSE4.2 was introduced, the x86-64 ISA finally got the simple, very useful instruction we all had been clamoring for for years: [POPCNT](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#expand=1786,1785,5432,5437,5473,4048,1152,2010,3835,4512,4515,4048,4047&othertechs=POPCNT).  _Finally_, we were able to count the number of bits set in an word without all the bit-twiddling and/or loops and/or [general complete nightmare](http://chessprogramming.wikispaces.com/Population+Count) that it is without the dozen-or-so gates it takes to implement this operation in hardware.  Need the number of set bits in that word?  POPCNT, BAM!, done!  21st century for the win!
 
 ...yeah, except not.
 
