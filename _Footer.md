@@ -1,0 +1,1 @@
+All content Copyright(C) 2016 Gary R. Van Sickle
