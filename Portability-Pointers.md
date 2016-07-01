@@ -48,7 +48,7 @@ Ok, so around the time SSE4.2 was introduced, the x86-64 ISA finally got the sim
 
 Because (as I understand it) AMD beat Intel to the punch in delivering the POPCNT instruction, [POPCNT is not considered part of SSE4.2 proper](https://en.wikipedia.org/wiki/SSE4#POPCNT_and_LZCNT).  You can't just compile with `-msse4.2` and use POPCNT, you have to compile with `-mpopcnt` to get POPCNT.
 
-Except you don't.  Give `gcc` (6.1.1) the `-msse4.2` flag and it spits out POPCNTs just fine.  Why?  I can't figure it out; as far as I can tell from extensive study of The Internet(tm) it shouldn't (q.v. the Intel and Wikipedia links above, [this StackOverflow answer from some random guy on the internet](http://stackoverflow.com/a/11130642)), etc.  The closest I can come to an explanation is that it appears that there's no `-march=` supported by `gcc` which supports SSE4.2 but does not support POPCNT (or as AMD would have you call it, ABM); [But you don't have to take my word for it](https://gcc.gnu.org/onlinedocs/gcc-6.1.0/gcc/x86-Options.html#x86-Options).
+Except you don't.  Give `gcc` (6.1.1) the `-msse4.2` flag and it spits out POPCNTs just fine.  Why?  I can't figure it out; as far as I can tell from extensive study of The Internet(tm) it shouldn't (q.v. the Intel and Wikipedia links above, [this StackOverflow answer from some random guy on the internet](http://stackoverflow.com/a/11130642), etc.)  The closest I can come to an explanation is that it appears that there's no `-march=` supported by `gcc` which supports SSE4.2 but does not support POPCNT (or as AMD would have you call it, ABM); [But you don't have to take my word for it](https://gcc.gnu.org/onlinedocs/gcc-6.1.0/gcc/x86-Options.html#x86-Options).
 
 ### It Gets Worse At Runtime
 
