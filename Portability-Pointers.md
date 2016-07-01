@@ -38,7 +38,7 @@ Fun fact: GNU `sed` accepts `-E` as a synonym for `-r`.  It's not in the `--help
 
 ## The POPCNT Instruction: Not Portable Unless It Is, And Then Only Sometimes
 
-Oh boy, Gentle Reader, fair warning: this is going to be a long one, and I don't even have all the details worked out yet.  Such a mess for such a simple instruction....
+Oh boy, Gentle Reader, fair warning: this is going to be a long one, and I don't have all the details worked out yet.  Such a mess for such a simple instruction....
 
 Ok, so around the time SSE4.2 was introduced, the x86-64 ISA finally got the simple, very useful instruction we all had been clamoring for for years: [POPCNT](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#expand=1786,1785,5432,5437,5473,4048,1152,2010,3835,4512,4515,4048,4047&othertechs=POPCNT).  _Finally_, we were able to count the number of bits set in an word without all the bit-twiddling and/or loops and/or [general complete nightmare](http://chessprogramming.wikispaces.com/Population+Count) that it is without the dozen-or-so gates it takes to implement this operation in hardware.  Need the number of set bits in that word?  POPCNT, BAM!, done!  21st century for the win!
 
@@ -48,7 +48,7 @@ Ok, so around the time SSE4.2 was introduced, the x86-64 ISA finally got the sim
 
 Because (as I understand it) AMD beat Intel to the punch in delivering the POPCNT instruction, [POPCNT is not considered part of SSE4.2 proper](https://en.wikipedia.org/wiki/SSE4#POPCNT_and_LZCNT).  You can't just compile with `-msse4.2` and use POPCNT, you have to compile with `-mpopcnt` to get POPCNT.
 
-Except you don't.  Give `gcc` (6.1.1) the `-msse4.2` flag and it spits out POPCNTs just fine.  Why?  I can't figure it out; as far as I can tell from extensive study of The Internet(tm) it shouldn't (q.v. the Intel and Wikipedia links above, [this StackOverflow answer from some random guy on the internet](http://stackoverflow.com/a/11130642), etc.)  The closest I can come to an explanation is that it appears that there's no `-march=` supported by `gcc` which supports SSE4.2 but does not support POPCNT (or as AMD would have you call it, ABM); [But you don't have to take my word for it](https://gcc.gnu.org/onlinedocs/gcc-6.1.0/gcc/x86-Options.html#x86-Options).
+Except you don't.  Give `gcc` (6.1.1) the `-msse4.2` flag and it spits out POPCNTs just fine.  Why?  I can't figure it out; as far as I can tell from extensive study of The Internet(tm) it shouldn't (q.v. the Intel and Wikipedia links above, [this StackOverflow answer from some random guy on the internet](http://stackoverflow.com/a/11130642), etc.)  The closest I can come to an explanation is that it appears that there's no `-march=` supported by `gcc` which supports SSE4.2 but does _not_ support POPCNT (or as AMD would have you call it, ABM); [But you don't have to take my word for it](https://gcc.gnu.org/onlinedocs/gcc-6.1.0/gcc/x86-Options.html#x86-Options).
 
 ### It Gets Worse At Runtime
 
@@ -92,4 +92,21 @@ Is your mind blown yet?  My guess is no.  Well hold on to your hat my friend:
 
 And I just blew your mind.
 
-> Editor's Note: Similar but even worse things happen to these bits under Valgrind, but that's an article for a different day.
+> Editor's Note: Similar but even worse things happen to these bits under [Valgrind](http://valgrind.org/), but that's an article for a different day.
+
+### POPCNT Situation Summary
+
+Ok, so we have:
+
+1. `gcc` will generate POPCNTs when given `-msse4.2`
+2. There is at least one platform in the wild which indicates it supports SSE4.2, but not POPCNT
+2a. That platform actually does support the POPCNT instruction, meaning that its claim of non-support is erroneous.
+3. Ergo, we can't trust a CPUID indication of POPCNT non-support.
+4. Except if we want to write portable code, we have no other choice but to trust it, and not use POPCNT if CPUID says it doesn't exist.
+5. But see #1.  You'll get them even if you don't ask for them.
+
+### POPCNT Portability Solutions
+
+Like I said at the top, I don't have all this worked out yet, because like you, my mind is also still blown from all this conflicting weirdness.  My Provisional POPCNT Portability Pointers(tm) at the moment are the following:
+
+1. Take the conservative route.  This means 
