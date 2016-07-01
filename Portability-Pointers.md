@@ -68,13 +68,8 @@ $ cpuid
 CPU 0:
    vendor_id = "GenuineIntel"
    version information (1/eax):
-      processor type  = primary processor (0)
-      family          = Intel Pentium Pro/II/III/Celeron/Core/Core 2/Atom, AMD Athlon/Duron, Cyrix M2, VIA C3 (6)
-      model           = 0xa (10)
-      stepping id     = 0x5 (5)
-      extended family = 0x0 (0)
-      extended model  = 0x1 (1)
-      (simple synth)  = Intel Core i7-900 (Bloomfield D0) / Xeon Processor 3500 (Bloomfield D0) / Xeon Processor 5500 (Gainestown D0), 45nm
+      [...]
+      (simple synth)  = Intel Core i7-900 (Bloomfield D0) [...]
    miscellaneous (1/ebx):
       [...]
    brand id = 0x00 (0): unknown
@@ -90,3 +85,5 @@ CPU 0:
       [...]
       POPCNT instruction                      = false
 ```
+
+Is your mind blown yet?  My guess is no: [...to be continued...]
