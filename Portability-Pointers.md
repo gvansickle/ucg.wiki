@@ -48,4 +48,14 @@ Ok, so around the time SSE4.2 was introduced, the x86-64 ISA finally got the sim
 
 Because (as I understand it) AMD beat Intel to the punch in delivering the POPCNT instruction, [POPCNT is not considered part of SSE4.2 proper](https://en.wikipedia.org/wiki/SSE4#POPCNT_and_LZCNT).  You can't just compile with `-msse4.2` and use POPCNT, you have to compile with `-mpopcnt` to get POPCNT.
 
-Except you don't.  Give `gcc` (6.1.1) the `-msse4.2' flag and it spits out POPCNTs just fine.  Why?  I can't figure it out; far as I can tell from extensive study of The Internet(tm) it shouldn't (q.v. Intel and Wikipedia links above, [this StackOverflow answer from some random guy on the internet](http://stackoverflow.com/a/11130642)).
+Except you don't.  Give `gcc` (6.1.1) the `-msse4.2` flag and it spits out POPCNTs just fine.  Why?  I can't figure it out; as far as I can tell from extensive study of The Internet(tm) it shouldn't (q.v. the Intel and Wikipedia links above, [this StackOverflow answer from some random guy on the internet](http://stackoverflow.com/a/11130642)), etc.  The closest I can come to an explanation is that it appears that there's no `-march=` supported by `gcc` which supports SSE4.2 but does not support POPCNT (or as AMD would have you call it, ABM); [But you don't have to take my word for it](https://gcc.gnu.org/onlinedocs/gcc-6.1.0/gcc/x86-Options.html#x86-Options).
+
+### It Gets Worse At Runtime
+
+Ok, I can see I'm losing you (believe me, you'll thank me later for all the time and frustration this article saved you).  "Big whoop," you say, "give `gcc` a `-msse4.2` and be done with it."  But as the heading three up there says, things only get worse at runtime.  Bizarrely worse.
+
+So portability: Imagine you're like me, toiling away trying to deliver a portable program where performance is important.  That means SSE2 is your baseline, and _if available at runtime_, you call certain critical functions which have been separately-compiled to use SSE4.2 and POPCNT.
+
+Further, assume you're rockin' an Intel Core i7-960 monster as your dev machine (don't laugh), running Windows 7 (don't laugh), running Fedora 24 in a VirtualBox VM to do your Linux development (ok you can laugh now).  Two things:
+1. The Intel Core i7-960 supports SSE4.2 and POPCNT
+2. The self-same Intel Core i7-960 as presented to Linux by VirtualBox supports SSE4.2.  But not POPCNT.
