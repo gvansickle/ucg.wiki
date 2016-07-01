@@ -40,4 +40,12 @@ Fun fact: GNU `sed` accepts `-E` as a synonym for `-r`.  It's not in the `--help
 
 Oh boy, Gentle Reader, fair warning: this is going to be a long one, and I don't even have all the details worked out yet.  Such a mess for such a simple instruction....
 
-Ok, so around the time SSE4.2 was introduced, the x86-64 ISA finally got the simple, very useful instruction we all had been clamoring for for years: [POPCNT](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#expand=1786,1785,5432,5437,5473,4048,1152,2010,3835,4512,4515,4048,4047&othertechs=POPCNT).
+Ok, so around the time SSE4.2 was introduced, the x86-64 ISA finally got the simple, very useful instruction we all had been clamoring for for years: [POPCNT](https://software.intel.com/sites/landingpage/IntrinsicsGuide/#expand=1786,1785,5432,5437,5473,4048,1152,2010,3835,4512,4515,4048,4047&othertechs=POPCNT).  _Finally_, we were able to count the number of bits set in a 32- or 64-bit word without all the bit-twiddling and/or loops and/or general complete nightmare that it is without the dozen-or-so gates it takes to implement this operation in hardware.  Need the number of set bits in that word?  POPCNT, BAM!, done!  21st century for the win!
+
+...yeah, except not.
+
+### The Tragedy of POPCNT
+
+Because (as I understand it) AMD beat Intel to the punch in delivering the POPCNT instruction, [POPCNT is not considered part of SSE4.2 proper](https://en.wikipedia.org/wiki/SSE4#POPCNT_and_LZCNT).  You can't just compile with `-msse4.2` and use POPCNT, you have to compile with `-mpopcnt` to get POPCNT.
+
+Except you don't.  Give `gcc` (6.1.1) the `-msse4.2' flag and it spits out POPCNTs just fine.  Why?  I can't figure it out; far as I can tell from extensive study of The Internet(tm) it shouldn't (q.v. Intel and Wikipedia links above, [this StackOverflow answer from some random guy on the internet](http://stackoverflow.com/a/11130642)).
