@@ -107,6 +107,9 @@ Ok, so we have:
 
 ### POPCNT Portability Solutions
 
-Like I said at the top, I don't have all this worked out yet, because like you, my mind is also still blown from all this conflicting weirdness.  My Provisional POPCNT Portability Pointers(tm) at the moment are the following:
+Like I said at the top, I don't have all this worked out yet, because like you, my mind is also still blown from all this conflicting weirdness.  My Provisional POPCNT Portability Pointer(tm) at the moment is the following:
 
-1. Take the conservative route.  This means 
+**Take the conservative route: Don't use POPCNT if CPUID claims that it doesn't exist, even if it very likely does exist and work correctly.**
+
+1. If you're compiling a separate module with `-msse4.2`, split it into two: One compiled with `-msse4.2 -mno-popcnt`, one compiled with `-msse4.2 -mpopcnt`.
+2. Using your favorite flavor of CPU Dispatching/[Function Multiversioning](https://gcc.gnu.org/onlinedocs/gcc-6.1.0/gcc/Function-Multiversioning.html#Function-Multiversioning) (oh man, yet another future artice), choose between the two implementations at load- or run-time based on what CPUID says about POPCNT support.
