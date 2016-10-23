@@ -1,5 +1,5 @@
-* [[Experimental OS X Support|https://github.com/gvansickle/ucg/wiki#experimental-os-x-support]]
-* [[Experimental PC-BSD Support|https://github.com/gvansickle/ucg/wiki#experimental-pc-bsd-support]]
-* [[NEW! Portability Pointers|https://github.com/gvansickle/ucg/wiki/Portability-Pointers]]
+* [[OS X Support|https://github.com/gvansickle/ucg/wiki#experimental-os-x-support]]
+* [[PC-BSD Support|https://github.com/gvansickle/ucg/wiki#experimental-pc-bsd-support]]
+* [[Portability Pointers|https://github.com/gvansickle/ucg/wiki/Portability-Pointers]]
     + [[sed: Not Portable|https://github.com/gvansickle/ucg/wiki/Portability-Pointers#sed-not-portable]]
     + [[The POPCNT Instruction: Not Portable Unless It Is, And Then Only Sometimes|https://github.com/gvansickle/ucg/wiki/Portability-Pointers#the-popcnt-instruction-not-portable-unless-it-is-and-then-only-sometimes]]
